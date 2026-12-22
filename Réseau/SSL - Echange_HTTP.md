@@ -1,8 +1,14 @@
+<img src="../Images/bannieres/reseau.svg" alt="Réseau" width="100%">
+
+# SSL - Échange HTTP
+
+| Technique | Outil | Parade clé |
+| :--- | :--- | :--- |
+| Déchiffrement TLS avec une clé privée exposée | Wireshark | Protéger les clés privées, PFS |
+
 ## Description du challenge
 
 Ce challenge consiste à analyser une capture réseau d’un échange HTTP chiffré via SSL/TLS. L’objectif est de récupérer les informations échangées en clair en déchiffrant le trafic à l’aide d’une clé privée fournie.
-
----
 
 ## Méthode d'attaque
 
@@ -16,21 +22,27 @@ Ce challenge consiste à analyser une capture réseau d’un échange HTTP chiff
    - Les échanges TLS sont maintenant lisibles.
    - On peut suivre le flux et retrouver les données HTTP échangées, dont les identifiants ou autres éléments utiles pour valider le challenge.
 
----
-
 ## Analyse Blue Team
-### 🔹 Détection :
+
+### <img src="../Images/icones/detection.svg" height="20" alt=""> Détection
+
 - Analyse réseau montrant un trafic TLS pouvant indiquer une compromission si la clé privée fuite.
 - Surveillance des téléchargements ou accès à des fichiers contenant des clés privées.
 
-### 🔹 Prévention :
-- **Ne jamais exposer une clé privée** sur un site ou un dépôt public.
+### <img src="../Images/icones/prevention.svg" height="20" alt=""> Prévention
+
+> [!IMPORTANT]
+> Ne jamais exposer une clé privée sur un site ou un dépôt public.
+
 - Utiliser des certificats éphémères ou avec PFS (Perfect Forward Secrecy) pour éviter le déchiffrement même en cas de fuite de la clé.
 - Restreindre l’accès aux certificats/clefs sur les serveurs via des permissions strictes.
 
-### 🔹 Réaction :
+### <img src="../Images/icones/reaction.svg" height="20" alt=""> Réaction
+
 - Révoquer et régénérer les certificats compromis immédiatement.
 - Rechercher les fuites de données liées à la compromission du canal SSL.
 - Mettre en place une surveillance continue des fichiers sensibles et des accès aux certificats.
 
 ---
+
+[← FTP - Authentification](../R%C3%A9seau/FTP%20-%20authentification.md) · [Sommaire](../README.md) · [TELNET - Authentification →](../R%C3%A9seau/TELNET%20-%20authentification.md)

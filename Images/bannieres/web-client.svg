@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" role="img" aria-label="Web-Client">
+<rect width="1200" height="170" rx="12" fill="#2b1d0c"/>
+<text x="56" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="54" font-weight="700" fill="#fff">Web-Client</text>
+<text x="58" y="128" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="24" fill="#fbbf24">Ce que le navigateur révèle</text>
+<g fill="none" stroke="#fbbf24" stroke-width="3"><rect x="940" y="30" width="200" height="110" rx="8"/><line x1="940" y1="56" x2="1140" y2="56"/><path d="M1010 78l-22 20 22 20M1070 78l22 20-22 20M1048 74l-16 48"/></g><g fill="#fbbf24"><circle cx="956" cy="43" r="4"/><circle cx="970" cy="43" r="4"/><circle cx="984" cy="43" r="4"/></g>
+</svg>

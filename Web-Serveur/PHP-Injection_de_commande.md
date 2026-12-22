@@ -1,31 +1,58 @@
-## Challenge : HTTP User-Agent  
-Ce challenge consiste à contourner une restriction basée sur l'User-Agent du navigateur.  
+<img src="../Images/bannieres/web-serveur.svg" alt="Web-Serveur" width="100%">
 
-## Méthode d'attaque  
-L'application refuse l'accès si le User-Agent ne correspond pas à celui d'un administrateur. En modifiant ce dernier, nous obtenons une réponse contenant un mot de passe.  
+# PHP - Injection de commande
 
-### Pseudo-code de l'attaque  
+| Technique | Outil | Parade clé |
+| :--- | :--- | :--- |
+| À compléter | À compléter | À compléter |
+
+> [!NOTE]
+> Write-up à compléter : le texte ci-dessous est celui du challenge HTTP - User-Agent.
+
+## Description du challenge
+
+Ce challenge consiste à contourner une restriction basée sur l'User-Agent du navigateur.
+
+## Méthode d'attaque
+
+L'application refuse l'accès si le User-Agent ne correspond pas à celui d'un administrateur. En modifiant ce dernier, nous obtenons une réponse contenant un mot de passe.
+
+### Pseudo-code de l'attaque
+
 ```plaintext
-1. Effectuer une requête HTTP vers l’URL cible.  
-2. Spécifier un User-Agent particulier (ex. "admin").  
-3. Récupérer et analyser la réponse du serveur.  
-4. Identifier toute information sensible retournée.  
+1. Effectuer une requête HTTP vers l’URL cible.
+2. Spécifier un User-Agent particulier (ex. "admin").
+3. Récupérer et analyser la réponse du serveur.
+4. Identifier toute information sensible retournée.
 ```
 
-(Le mot de passe a été flouté pour éviter la divulgation de la réponse.)
-<img src="../Images/http-user-agent-flou.png" alt="Challenge HTTP User-Agent" width="70%">
+<p align="center">
+  <img src="../Images/http-user-agent-flou.png" alt="Réponse du serveur, mot de passe flouté" width="70%">
+</p>
 
+<p align="center">
+  <sub>Le mot de passe a été flouté pour éviter la divulgation de la réponse.</sub>
+</p>
 
-## Analyse Blue Team  
+## Analyse Blue Team
 
-### 🔹 Détection :  
-- Surveiller les requêtes avec des User-Agents inhabituels dans les logs du serveur. 
-- Comparer les User-Agents utilisés avec ceux d’une liste blanche autorisée.  
+### <img src="../Images/icones/detection.svg" height="20" alt=""> Détection
 
-### 🔹 Prévention :  
-- Ne pas se baser uniquement sur l’User-Agent pour l’authentification
-- Implémenter des mécanismes d’authentification robustes et complémentaires.  
+- Surveiller les requêtes avec des User-Agents inhabituels dans les logs du serveur.
+- Comparer les User-Agents utilisés avec ceux d’une liste blanche autorisée.
 
-### 🔹 Réaction :  
-- Bloquer les User-Agents suspects et alerter la sécurité.  
-- Ajouter des mécanismes de vérification multi-facteurs pour l’accès admin.  
+### <img src="../Images/icones/prevention.svg" height="20" alt=""> Prévention
+
+> [!IMPORTANT]
+> Ne pas se baser uniquement sur l’User-Agent pour l’authentification
+
+- Implémenter des mécanismes d’authentification robustes et complémentaires.
+
+### <img src="../Images/icones/reaction.svg" height="20" alt=""> Réaction
+
+- Bloquer les User-Agents suspects et alerter la sécurité.
+- Ajouter des mécanismes de vérification multi-facteurs pour l’accès admin.
+
+---
+
+[← HTTP - User-Agent](../Web-Serveur/HTTP-User_agents.md) · [Sommaire](../README.md)

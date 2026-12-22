@@ -62,4 +62,4 @@ L’endroit où se trouve la clé et les données récupérées sont remplacés 
 
 ---
 
-[← FTP - Authentification](../R%C3%A9seau/FTP%20-%20authentification.md) · [Sommaire](../README.md) · [TELNET - Authentification →](../R%C3%A9seau/TELNET%20-%20authentification.md)
+[Sommaire](../README.md)

@@ -61,4 +61,4 @@ L’élément du code qui bloque le formulaire est remplacé par `[masqué]`.
 
 ---
 
-[← Point à la ligne](../St%C3%A9ganographie/Point%20%C3%A0%20la%20ligne.md) · [Sommaire](../README.md) · [JavaScript - Authentification →](../Web-Client/Javascript%20-%20Authentification.md)
+[Sommaire](../README.md)

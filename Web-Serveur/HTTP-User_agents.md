@@ -66,4 +66,4 @@ La valeur utilisée est remplacée par `[masqué]`.
 
 ---
 
-[← HTTP - Filtrage IP](../Web-Serveur/HTTP-Filtrage_IP.md) · [Sommaire](../README.md) · [PHP - Injection de commande →](../Web-Serveur/PHP-Injection_de_commande.md)
+[Sommaire](../README.md)

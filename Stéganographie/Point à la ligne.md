@@ -66,4 +66,4 @@ En entreprise, le même procédé peut servir à faire sortir une information da
 
 ---
 
-[← TELNET - Authentification](../R%C3%A9seau/TELNET%20-%20authentification.md) · [Sommaire](../README.md) · [HTML - Boutons désactivés →](../Web-Client/HTML%20-%20Boutons%20d%C3%A9sactiv%C3%A9s.md)
+[Sommaire](../README.md)

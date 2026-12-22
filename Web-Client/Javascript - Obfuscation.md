@@ -62,4 +62,4 @@ Le nom de la variable, la chaîne et l’encodage utilisé sont remplacés par `
 
 ---
 
-[← JavaScript - Authentification 2](../Web-Client/Javascript%20-%20Authentification%202.md) · [Sommaire](../README.md) · [JavaScript - Source →](../Web-Client/Javascript%20-%20Source.md)
+[Sommaire](../README.md)

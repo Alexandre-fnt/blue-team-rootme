@@ -64,4 +64,4 @@ L’en-tête, le mécanisme d’authentification et l’encodage sont remplacés
 
 ---
 
-[← Encodage ASCII](../Cryptanalyse/Encodgae%20ASCII.md) · [Sommaire](../README.md) · [FTP - Authentification →](../R%C3%A9seau/FTP%20-%20authentification.md)
+[Sommaire](../README.md)

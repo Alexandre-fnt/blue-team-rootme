@@ -11,4 +11,4 @@
 
 ---
 
-[← HTTP - User-Agent](../Web-Serveur/HTTP-User_agents.md) · [Sommaire](../README.md)
+[Sommaire](../README.md)

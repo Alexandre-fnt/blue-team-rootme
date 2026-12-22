@@ -62,4 +62,4 @@ Les chemins et les noms de fichiers sont remplacés par `[masqué]`.
 
 ---
 
-[← HTML - Code source](../Web-Serveur/HTML-Code_source.md) · [Sommaire](../README.md) · [HTTP - Filtrage IP →](../Web-Serveur/HTTP-Filtrage_IP.md)
+[Sommaire](../README.md)

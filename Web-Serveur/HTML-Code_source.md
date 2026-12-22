@@ -4,17 +4,38 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Mot de passe laissé dans le HTML | Code source de la page | Aucune donnée sensible dans le HTML |
+| Lecture du code source | Code source de la page | Aucune donnée sensible dans le HTML |
 
 ## Description du challenge
 
 Ce challenge consiste à analyser le code source HTML d’une page web pour y trouver un mot de passe caché.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Accéder à la page web** et ouvrir l'outil d'inspection (`Ctrl + U` ou `F12 > Inspecter l'élément`).
-2. **Chercher les champs sensibles** : analyser les balises `<input>`, `<script>`, `<meta>`, etc.
-3. **Trouver le mot de passe** dans un commentaire, un script JavaScript ou une variable en clair.
+Le navigateur reçoit tout le code HTML d’une page, y compris ce qu’il n’affiche pas. Une information sensible laissée dans ce code est donc envoyée à chaque visiteur.
+
+## Indice
+
+Ce que tu vois à l’écran n’est qu’une partie de ce que le serveur t’a envoyé.
+
+## Ce que j'ai appris
+
+Ce qui n’est pas affiché n’est pas caché pour autant.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+L’emplacement du mot de passe est remplacé par `[masqué]`.
+
+1. **Accès au code :** j’ai ouvert le code source de la page (`Ctrl + U`) et l’outil d’inspection (`F12`).
+2. **Recherche des zones sensibles :** j’ai passé en revue les endroits où une information peut traîner, comme les balises `<input>`, `<script>` ou `<meta>`.
+3. **Résultat :** le mot de passe était écrit en clair dans `[masqué]`.
+
+</details>
 
 ## Analyse Blue Team
 
@@ -28,7 +49,7 @@ Ce challenge consiste à analyser le code source HTML d’une page web pour y tr
 > [!IMPORTANT]
 > Ne jamais stocker d'informations sensibles en clair dans le HTML.
 
-- Supprimer les commentaires contenant des mots de passe avant la mise en production.
+- Supprimer les informations sensibles du code avant la mise en production.
 
 ### <img src="../Images/icones/reaction.svg" height="20" alt=""> Réaction
 

@@ -37,7 +37,7 @@ Ce projet vise à documenter et analyser différents challenges de la plateforme
 | :--- | :--- | :--- |
 | [HTML - Code source](Web-Serveur/HTML-Code_source.md) | Mot de passe laissé dans le HTML | Aucune donnée sensible dans le HTML |
 | [HTTP - Directory indexing](Web-Serveur/HTTP-Directory%20indexing.md) | Exploration d’un index de répertoire | Désactiver l’indexation |
-| [HTTP - Filtrage IP](Web-Serveur/HTTP-Filtrage_IP.md) | Usurpation d’IP par en-tête HTTP | Ignorer les en-têtes fournis par le client |
+| [HTTP - Filtrage IP](Web-Serveur/HTTP-Filtrage_IP.md) | Contournement d’un filtrage par IP | Vérifier l’adresse source réelle |
 | [HTTP - User-Agent](Web-Serveur/HTTP-User_agents.md) | Usurpation du User-Agent | Authentification robuste |
 | [PHP - Injection de commande](Web-Serveur/PHP-Injection_de_commande.md) | À compléter | À compléter |
 

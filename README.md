@@ -2,6 +2,8 @@
 
 # Blue Team - Root Me Challenges
 
+**[Voir mon profil Root-Me](https://www.root-me.org/Alexandre-fnt?lang=fr)**
+
 Ce projet vise à documenter et analyser différents challenges de la plateforme Root Me que j'ai pu réaliser, en mettant l'accent sur l'approche Blue Team. L'objectif est de comprendre comment les attaques fonctionnent et comment les prévenir et les détecter dans un environnement réel.
 
 ## Write-ups

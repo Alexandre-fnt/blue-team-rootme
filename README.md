@@ -23,6 +23,12 @@ Ce projet vise à documenter et analyser différents challenges de la plateforme
 | [SSL - Échange HTTP](R%C3%A9seau/SSL%20-%20Echange_HTTP.md) | Analyse d’un flux TLS chiffré | Protéger les clés privées, PFS |
 | [TELNET - Authentification](R%C3%A9seau/TELNET%20-%20authentification.md) | Analyse d’une capture réseau | SSH |
 
+### Stéganographie
+
+| Challenge | Technique | Parade clé |
+| :--- | :--- | :--- |
+| [Point à la ligne](St%C3%A9ganographie/Point%20%C3%A0%20la%20ligne.md) | Observation d’une image | Limiter l’accès aux données et les canaux de sortie |
+
 ### Web-Client
 
 | Challenge | Technique | Parade clé |
@@ -119,7 +125,7 @@ Les réponses sont remplacées par `[masqué]`.
 [Sommaire](../README.md)
 ```
 
-Bannières disponibles : `cryptanalyse`, `reseau`, `web-client`, `web-serveur`.
+Bannières disponibles : `cryptanalyse`, `reseau`, `steganographie`, `web-client`, `web-serveur`.
 
 </details>
 

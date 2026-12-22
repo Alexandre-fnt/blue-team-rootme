@@ -64,4 +64,4 @@ Le nom de la fonction et la commande utilisée sont remplacés par `[masqué]`.
 
 ---
 
-[← HTML - Boutons désactivés](../Web-Client/HTML%20-%20Boutons%20d%C3%A9sactiv%C3%A9s.md) · [Sommaire](../README.md) · [JavaScript - Authentification 2 →](../Web-Client/Javascript%20-%20Authentification%202.md)
+[Sommaire](../README.md)

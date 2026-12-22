@@ -61,4 +61,4 @@ Les informations de connexion sont remplacées par `[masqué]`.
 
 ---
 
-[← SSL - Échange HTTP](../R%C3%A9seau/SSL%20-%20Echange_HTTP.md) · [Sommaire](../README.md) · [Point à la ligne →](../St%C3%A9ganographie/Point%20%C3%A0%20la%20ligne.md)
+[Sommaire](../README.md)

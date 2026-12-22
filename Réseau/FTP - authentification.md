@@ -61,4 +61,4 @@ Les commandes du protocole qui contiennent la réponse sont remplacées par `[ma
 
 ---
 
-[← Authentification Twitter](../R%C3%A9seau/Authentification%20twitter.md) · [Sommaire](../README.md) · [SSL - Échange HTTP →](../R%C3%A9seau/SSL%20-%20Echange_HTTP.md)
+[Sommaire](../README.md)

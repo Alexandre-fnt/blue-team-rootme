@@ -61,4 +61,4 @@ Le nom de la fonction et la condition de vérification sont remplacés par `[mas
 
 ---
 
-[← JavaScript - Obfuscation](../Web-Client/Javascript%20-%20Obfuscation.md) · [Sommaire](../README.md) · [HTML - Code source →](../Web-Serveur/HTML-Code_source.md)
+[Sommaire](../README.md)

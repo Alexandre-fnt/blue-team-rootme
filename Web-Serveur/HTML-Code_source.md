@@ -59,4 +59,4 @@ L’emplacement du mot de passe est remplacé par `[masqué]`.
 
 ---
 
-[← JavaScript - Source](../Web-Client/Javascript%20-%20Source.md) · [Sommaire](../README.md) · [HTTP - Directory indexing →](../Web-Serveur/HTTP-Directory%20indexing.md)
+[Sommaire](../README.md)

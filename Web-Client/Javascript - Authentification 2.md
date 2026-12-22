@@ -62,4 +62,4 @@ Le nom de la fonction et la façon dont les identifiants sont rangés sont rempl
 
 ---
 
-[← JavaScript - Authentification](../Web-Client/Javascript%20-%20Authentification.md) · [Sommaire](../README.md) · [JavaScript - Obfuscation →](../Web-Client/Javascript%20-%20Obfuscation.md)
+[Sommaire](../README.md)

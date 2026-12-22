@@ -59,4 +59,4 @@ Le nom de l’en-tête et la valeur utilisée sont remplacés par `[masqué]`.
 
 ---
 
-[← HTTP - Directory indexing](../Web-Serveur/HTTP-Directory%20indexing.md) · [Sommaire](../README.md) · [HTTP - User-Agent →](../Web-Serveur/HTTP-User_agents.md)
+[Sommaire](../README.md)

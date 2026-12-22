@@ -58,4 +58,4 @@ Le format exact est remplacé par `[masqué]`.
 
 ---
 
-[Sommaire](../README.md) · [Authentification Twitter →](../R%C3%A9seau/Authentification%20twitter.md)
+[Sommaire](../README.md)

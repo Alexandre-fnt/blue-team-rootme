@@ -4,23 +4,41 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Suppression de l’attribut `disabled` | Outils de développement | Vérification côté serveur |
+| Modification de la page dans le navigateur | Outils de développement | Vérification côté serveur |
 
 ## Description du challenge
 
 Un formulaire est présent sur la page, mais il est impossible d’interagir avec les champs d’entrée. Le but est de trouver un moyen de contourner cette restriction.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Inspection du code source** :
-   - Ouvrir les outils de développement du navigateur (`F12` ou `Ctrl + Shift + I`).
-   - Localiser les champs d’entrée désactivés (`disabled`).
+Le blocage du formulaire n’existe que dans la page affichée par le navigateur. Or le visiteur contrôle son navigateur : il peut modifier la page avant d’envoyer le formulaire. Si le serveur ne revérifie rien, la restriction ne protège rien.
 
-   <img src="../Images/html-boutons-desactives.png" alt="Champs du formulaire portant l’attribut disabled">
+## Indice
 
-2. **Modification du code HTML** :
-   - Supprimer l’attribut `disabled` dans le code HTML.
-   - Valider le formulaire avec n’importe quelle entrée.
+Qui décide que ce bouton est bloqué : le serveur ou ton navigateur ?
+
+## Ce que j'ai appris
+
+Une restriction appliquée côté client aide l’utilisateur, elle ne protège pas l’application.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+L’élément du code qui bloque le formulaire est remplacé par `[masqué]`.
+
+1. **Inspection du code source :** j’ai ouvert les outils de développement du navigateur (`F12` ou `Ctrl + Shift + I`) et repéré ce qui rendait les champs inutilisables : `[masqué]`.
+
+   <img src="../Images/html-boutons-desactives.png" alt="Code du formulaire, élément bloquant masqué">
+
+2. **Modification du code HTML :** j’ai modifié cet élément directement dans la page affichée.
+3. **Validation :** le formulaire était de nouveau utilisable, et n’importe quelle entrée suffisait.
+
+</details>
 
 ## Analyse Blue Team
 

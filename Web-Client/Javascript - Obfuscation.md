@@ -4,23 +4,40 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Mot de passe encodé en URL encoding | CyberChef | Aucun secret côté client |
+| Décodage d’une chaîne obfusquée | Outil de décodage | Aucun secret côté client |
 
 ## Description du challenge
 
 Ce challenge propose une page web qui affiche une pop-up demandant un mot de passe.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Lancement du challenge** : une fenêtre `prompt()` apparaît pour entrer le mot de passe.
-2. **Affichage du code source** : clic droit > "Afficher le code source de la page".
-3. **Observation** : dans la balise `<script>`, on repère une variable `pass` contenant une chaîne commençant par des caractères comme `%63%37...`.
-4. **Analyse** :
-   - On comprend qu’il s’agit d’une chaîne de caractères encodée en hexadécimal (URL encoding).
-   - Le mot de passe est ensuite comparé via `if(h == unescape(pass))`.
-5. **Décodage** :
-   - On utilise **CyberChef** ou un outil en ligne de décodage URL pour convertir la chaîne.
-   - Le résultat donne le mot de passe en clair à utiliser dans la pop-up.
+Le mot de passe est vérifié dans le navigateur. Même encodé, il est donc envoyé à chaque visiteur, et un encodage s’inverse sans clé.
+
+## Indice
+
+Si ton navigateur peut vérifier le mot de passe, où se trouve-t-il ?
+
+## Ce que j'ai appris
+
+Encoder n’est pas chiffrer : un secret n’a rien à faire côté client.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Le nom de la variable, la chaîne et l’encodage utilisé sont remplacés par `[masqué]`.
+
+1. **Lancement du challenge :** une fenêtre `prompt()` apparaît pour entrer le mot de passe.
+2. **Affichage du code source :** clic droit > « Afficher le code source de la page ».
+3. **Observation :** dans la balise `<script>`, j’ai repéré une variable contenant une chaîne illisible, `[masqué]`.
+4. **Analyse :** la forme de la chaîne m’a fait penser à un encodage connu, `[masqué]`. Le script la décode lui-même avant de la comparer à la saisie, ce qui confirmait l’hypothèse.
+5. **Décodage :** j’ai converti la chaîne avec un outil de décodage et obtenu le mot de passe en clair.
+
+</details>
 
 ## Analyse Blue Team
 

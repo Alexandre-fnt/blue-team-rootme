@@ -4,21 +4,39 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Mot de passe en clair dans le script | Code source de la page | Authentification côté serveur |
+| Analyse du code JavaScript | Code source de la page | Authentification côté serveur |
 
 ## Description du challenge
 
-Ce challenge propose une page web contenant un champ de mot de passe via une fenêtre pop-up JavaScript, avec une vérification du mot de passe dans le code source.
+Ce challenge propose une page web qui demande un mot de passe via une fenêtre pop-up JavaScript.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Lancement du challenge :** une fenêtre pop-up s'affiche pour entrer un mot de passe.
-2. **Comportement :** si on entre un mot de passe incorrect, la page semble vide.
-3. **Inspection de la page :**
-   - En inspectant le code source (clic droit > "Afficher le code source de la page" ou via les outils dev),
-   - On remarque que la fonction `login()` est définie directement dans le JavaScript.
-   - Le mot de passe attendu est codé en clair dans la condition `if (password == "motdepasse")`.
-4. **Solution :** récupérer ce mot de passe dans le code, relancer la page, et le rentrer dans la pop-up.
+Le script qui vérifie le mot de passe s’exécute chez le visiteur. Son code est donc lisible, avec tout ce qu’il contient.
+
+## Indice
+
+Avant de chercher le mot de passe, cherche ce qui le vérifie.
+
+## Ce que j'ai appris
+
+Tout ce qui est écrit dans un script côté client doit être considéré comme public.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Le nom de la fonction et la condition de vérification sont remplacés par `[masqué]`.
+
+1. **Lancement du challenge :** une fenêtre pop-up s’affiche pour entrer un mot de passe.
+2. **Comportement :** avec un mot de passe incorrect, la page semble vide.
+3. **Inspection de la page :** dans le code source, j’ai trouvé la fonction de vérification, `[masqué]`, définie directement dans le JavaScript. Le mot de passe attendu y apparaît dans `[masqué]`.
+4. **Validation :** j’ai relancé la page et saisi ce mot de passe dans la pop-up.
+
+</details>
 
 ## Analyse Blue Team
 

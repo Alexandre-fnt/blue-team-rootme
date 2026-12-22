@@ -4,24 +4,38 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Usurpation d’IP par en-tête HTTP | Requête HTTP modifiée | Ignorer les en-têtes fournis par le client |
+| Contournement d’un filtrage par IP | Requête HTTP modifiée | Vérifier l’adresse source réelle |
 
 ## Description du challenge
 
 Ce challenge consiste à contourner un filtrage d’IP sur un intranet restreint. L’accès est refusé aux utilisateurs extérieurs au réseau local, sauf authentification.
 
-## Méthode d'attaque
+## Principe de la faille
 
-Nous avons remarqué que l'application web se base uniquement sur l'adresse IP de l'utilisateur pour restreindre l'accès. En modifiant une requête HTTP et en y ajoutant une adresse IP interne dans un champ spécifique, nous avons pu contourner la restriction et obtenir la validation.
+L’application décide qui a le droit d’entrer en se basant uniquement sur l’adresse IP. Si elle lit cette adresse dans une information envoyée par le client, n’importe qui peut se faire passer pour une machine du réseau interne.
 
-### Pseudo-code de l'attaque
+## Indice
 
-```text
-1. Ouvrir une connexion HTTP vers l’URL cible.
-2. Ajouter un en-tête HTTP spécifique contenant une adresse IP interne (ex. `10.0.0.1`).
-3. Envoyer la requête au serveur et récupérer la réponse.
-4. Vérifier si la réponse contient un message de validation.
-```
+Comment le serveur connaît-il ton adresse IP ? Et qui lui fournit cette information ?
+
+## Ce que j'ai appris
+
+Une information envoyée par le client peut toujours être falsifiée, donc elle ne prouve pas une identité.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Le nom de l’en-tête et la valeur utilisée sont remplacés par `[masqué]`.
+
+1. **Observation :** l’application se base uniquement sur l’adresse IP de l’utilisateur pour restreindre l’accès.
+2. **Modification de la requête :** j’ai ajouté à la requête HTTP un en-tête `[masqué]` contenant une adresse IP interne, `[masqué]`.
+3. **Envoi et vérification :** j’ai envoyé la requête, puis cherché un message de validation dans la réponse. La restriction était contournée.
+
+</details>
 
 ## Analyse Blue Team
 
@@ -33,7 +47,7 @@ Nous avons remarqué que l'application web se base uniquement sur l'adresse IP d
 ### <img src="../Images/icones/prevention.svg" height="20" alt=""> Prévention
 
 > [!IMPORTANT]
-> Ne pas se fier aux en-têtes HTTP injectés par l’utilisateur (`Client-IP`, `X-Forwarded-For`, etc.).
+> Ne pas se fier aux en-têtes HTTP injectés par l’utilisateur.
 
 - Utiliser l’adresse source réelle de la requête et non un en-tête potentiellement manipulé.
 

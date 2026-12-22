@@ -10,34 +10,34 @@ Ce projet vise à documenter et analyser différents challenges de la plateforme
 
 | Challenge | Technique | Parade clé |
 | :--- | :--- | :--- |
-| [Encodage ASCII](Cryptanalyse/Encodgae%20ASCII.md) | Décodage ASCII hexadécimal | Contrôle de contenu et DLP |
+| [Encodage ASCII](Cryptanalyse/Encodgae%20ASCII.md) | Décodage d’un message | Contrôle de contenu et DLP |
 
 ### Réseau
 
 | Challenge | Technique | Parade clé |
 | :--- | :--- | :--- |
-| [Authentification Twitter](R%C3%A9seau/Authentification%20twitter.md) | Identifiants HTTP Basic en Base64 | Imposer HTTPS |
-| [FTP - Authentification](R%C3%A9seau/FTP%20-%20authentification.md) | Identifiants FTP en clair | FTPS ou SFTP |
-| [SSL - Échange HTTP](R%C3%A9seau/SSL%20-%20Echange_HTTP.md) | Déchiffrement TLS avec une clé privée exposée | Protéger les clés privées, PFS |
-| [TELNET - Authentification](R%C3%A9seau/TELNET%20-%20authentification.md) | Identifiants Telnet en clair | SSH |
+| [Authentification Twitter](R%C3%A9seau/Authentification%20twitter.md) | Analyse d’une capture réseau | Imposer HTTPS |
+| [FTP - Authentification](R%C3%A9seau/FTP%20-%20authentification.md) | Analyse d’une capture réseau | FTPS ou SFTP |
+| [SSL - Échange HTTP](R%C3%A9seau/SSL%20-%20Echange_HTTP.md) | Analyse d’un flux TLS chiffré | Protéger les clés privées, PFS |
+| [TELNET - Authentification](R%C3%A9seau/TELNET%20-%20authentification.md) | Analyse d’une capture réseau | SSH |
 
 ### Web-Client
 
 | Challenge | Technique | Parade clé |
 | :--- | :--- | :--- |
-| [HTML - Boutons désactivés](Web-Client/HTML%20-%20Boutons%20d%C3%A9sactiv%C3%A9s.md) | Suppression de l’attribut `disabled` | Vérification côté serveur |
-| [JavaScript - Authentification](Web-Client/Javascript%20-%20Authentification.md) | Identifiants en clair dans une fonction | Authentification côté serveur |
-| [JavaScript - Authentification 2](Web-Client/Javascript%20-%20Authentification%202.md) | Identifiants stockés dans une liste | Authentification côté serveur |
-| [JavaScript - Obfuscation](Web-Client/Javascript%20-%20Obfuscation.md) | Mot de passe encodé en URL encoding | Aucun secret côté client |
-| [JavaScript - Source](Web-Client/Javascript%20-%20Source.md) | Mot de passe en clair dans le script | Authentification côté serveur |
+| [HTML - Boutons désactivés](Web-Client/HTML%20-%20Boutons%20d%C3%A9sactiv%C3%A9s.md) | Modification de la page dans le navigateur | Vérification côté serveur |
+| [JavaScript - Authentification](Web-Client/Javascript%20-%20Authentification.md) | Analyse du code JavaScript | Authentification côté serveur |
+| [JavaScript - Authentification 2](Web-Client/Javascript%20-%20Authentification%202.md) | Analyse du code JavaScript | Authentification côté serveur |
+| [JavaScript - Obfuscation](Web-Client/Javascript%20-%20Obfuscation.md) | Décodage d’une chaîne obfusquée | Aucun secret côté client |
+| [JavaScript - Source](Web-Client/Javascript%20-%20Source.md) | Analyse du code JavaScript | Authentification côté serveur |
 
 ### Web-Serveur
 
 | Challenge | Technique | Parade clé |
 | :--- | :--- | :--- |
-| [HTML - Code source](Web-Serveur/HTML-Code_source.md) | Mot de passe laissé dans le HTML | Aucune donnée sensible dans le HTML |
+| [HTML - Code source](Web-Serveur/HTML-Code_source.md) | Lecture du code source | Aucune donnée sensible dans le HTML |
 | [HTTP - Directory indexing](Web-Serveur/HTTP-Directory%20indexing.md) | Exploration d’un index de répertoire | Désactiver l’indexation |
-| [HTTP - Filtrage IP](Web-Serveur/HTTP-Filtrage_IP.md) | Usurpation d’IP par en-tête HTTP | Ignorer les en-têtes fournis par le client |
+| [HTTP - Filtrage IP](Web-Serveur/HTTP-Filtrage_IP.md) | Contournement d’un filtrage par IP | Vérifier l’adresse source réelle |
 | [HTTP - User-Agent](Web-Serveur/HTTP-User_agents.md) | Usurpation du User-Agent | Authentification robuste |
 | [PHP - Injection de commande](Web-Serveur/PHP-Injection_de_commande.md) | À compléter | À compléter |
 
@@ -46,7 +46,10 @@ Ce projet vise à documenter et analyser différents challenges de la plateforme
 | Section | Contenu |
 | :--- | :--- |
 | **Description du challenge** | Brève explication de l'objectif du challenge |
-| **Méthode d'attaque** | Explication détaillée de la méthode utilisée pour réussir le challenge |
+| **Principe de la faille** | Comment fonctionne la vulnérabilité, sans la solution |
+| **Indice** | Une piste pour chercher par soi-même |
+| **Ce que j'ai appris** | Ce que je retiens du challenge |
+| **Ma démarche** | Mon raisonnement, dans un bloc spoiler, avec les réponses remplacées par `[masqué]` |
 | <img src="Images/icones/detection.svg" height="16" alt=""> **Détection** | Comment détecter cette attaque dans un environnement de production |
 | <img src="Images/icones/prevention.svg" height="16" alt=""> **Prévention** | Les bonnes pratiques et contre-mesures pour empêcher cette attaque |
 | <img src="Images/icones/reaction.svg" height="16" alt=""> **Réaction** | Comment réagir efficacement si une attaque de ce type est détectée |
@@ -67,9 +70,30 @@ Ce projet vise à documenter et analyser différents challenges de la plateforme
 
 ...
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Étape** : ...
+...
+
+## Indice
+
+...
+
+## Ce que j'ai appris
+
+...
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Les réponses sont remplacées par `[masqué]`.
+
+1. **Étape :** ...
+
+</details>
 
 ## Analyse Blue Team
 

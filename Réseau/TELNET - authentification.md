@@ -4,22 +4,39 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Identifiants Telnet en clair | Wireshark | SSH |
+| Analyse d’une capture réseau | Wireshark | SSH |
 
 ## Description du challenge
 
 Ce challenge repose sur l’analyse d’un échange Telnet non chiffré capturé dans un fichier réseau. L’objectif est de retrouver le mot de passe utilisé par l’utilisateur.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Ouverture de la capture Wireshark** : le fichier contient une communication entre un client et un serveur Telnet.
-2. **Protocole TCP** : comme Telnet ne chiffre rien, les identifiants passent en clair.
-3. **Suivi du flux TCP** :
-   - Clic droit sur un paquet > *Suivre* > *Flux TCP*.
-   - Le flux montre directement ce que tape l’utilisateur.
-4. **Extraction du mot de passe** :
-   - On repère l’identifiant et le mot de passe saisis manuellement, affichés en clair dans le flux.
-   - Il suffit de les copier pour valider le challenge.
+Telnet transmet en clair tout ce que l’utilisateur tape. Une simple capture du trafic suffit pour relire toute la session.
+
+## Indice
+
+Un paquet seul ne dit pas grand-chose. Et si tu relisais toute la session ?
+
+## Ce que j'ai appris
+
+Avec un accès distant non chiffré, toute la session est exposée, pas seulement le mot de passe.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Les informations de connexion sont remplacées par `[masqué]`.
+
+1. **Ouverture de la capture dans Wireshark :** le fichier contient une communication entre un client et un serveur Telnet.
+2. **Analyse du protocole :** Telnet ne chiffre rien, donc les identifiants passent en clair.
+3. **Reconstitution de la session :** j’ai suivi le flux TCP, qui montre directement ce que tape l’utilisateur.
+4. **Extraction du mot de passe :** j’ai repéré dans le flux l’identifiant `[masqué]` et le mot de passe `[masqué]`, saisis manuellement.
+
+</details>
 
 ## Analyse Blue Team
 

@@ -4,22 +4,39 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Identifiants stockés dans une liste | Outils de développement | Authentification côté serveur |
+| Analyse du code JavaScript | Outils de développement | Authentification côté serveur |
 
 ## Description du challenge
 
 Ce challenge propose une page web affichant une fenêtre pop-up demandant un identifiant et un mot de passe.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Lancement du challenge :** la page web demande un identifiant et un mot de passe via des `prompt()`.
-2. **Inspection du code source :**
-   - On remarque une balise `<script>` qui appelle une fonction `connexion()`.
-   - En cliquant sur cette fonction dans les outils développeur, on voit le code JavaScript.
-3. **Analyse du JavaScript :**
-   - Une liste `TheLists` contient une chaîne
-   - Cette chaîne est ensuite découpée avec `.split(':')` pour extraire le login et le mot de passe
-   - Une alerte (`alert()`) indique que si les identifiants sont bons, alors le challenge est validé.
+La page demande les identifiants et les vérifie elle-même, sans interroger le serveur. Les valeurs attendues sont donc livrées avec le script, même si elles n’apparaissent pas sous une forme évidente.
+
+## Indice
+
+La pop-up répond tout de suite. À quoi compare-t-elle ce que tu as saisi ?
+
+## Ce que j'ai appris
+
+Changer la présentation d’un secret dans le code ne le protège pas : il suffit de lire le code pour le reconstituer.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Le nom de la fonction et la façon dont les identifiants sont rangés sont remplacés par `[masqué]`.
+
+1. **Lancement du challenge :** la page demande un identifiant et un mot de passe via des `prompt()`.
+2. **Inspection du code source :** j’ai remarqué une balise `<script>` qui appelle une fonction, `[masqué]`, et j’ai ouvert son code dans les outils développeur.
+3. **Analyse du JavaScript :** les identifiants sont rangés dans une variable sous la forme `[masqué]`. En suivant ce que le script fait de cette valeur, j’ai pu en extraire le login et le mot de passe.
+4. **Vérification :** une alerte (`alert()`) confirme que les identifiants sont bons.
+
+</details>
 
 ## Analyse Blue Team
 

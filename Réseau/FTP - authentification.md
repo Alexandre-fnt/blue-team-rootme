@@ -4,20 +4,39 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Identifiants FTP en clair | Wireshark | FTPS ou SFTP |
+| Analyse d’une capture réseau | Wireshark | FTPS ou SFTP |
 
 ## Description du challenge
 
 Ce challenge repose sur l’analyse d’un échange FTP non chiffré capturé dans un fichier réseau. L’objectif est de retrouver le mot de passe utilisé par l’utilisateur.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Ouverture de la capture Wireshark** : le fichier contient une communication entre un client et un serveur FTP.
-2. **Protocole TCP** : l’échange se fait en clair (pas de chiffrement comme dans FTPS).
-3. **Suivi du flux TCP** :
-   - Clic droit sur un paquet > *Suivre* > *Flux TCP*.
-   - Le flux montre la commande `USER` suivie de la commande `PASS`.
-4. **Extraction du mot de passe**
+FTP ne chiffre rien : ni les fichiers, ni la connexion. Quelqu’un qui capture le trafic voit donc passer les identifiants tels quels.
+
+## Indice
+
+Lis l’échange comme une conversation entre le client et le serveur.
+
+## Ce que j'ai appris
+
+Un protocole ancien qui fonctionne encore n’est pas pour autant un protocole sûr.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Les commandes du protocole qui contiennent la réponse sont remplacées par `[masqué]`.
+
+1. **Ouverture de la capture dans Wireshark :** le fichier contient une communication entre un client et un serveur FTP.
+2. **Analyse du protocole :** l’échange passe en clair sur TCP, sans le chiffrement qu’apporterait FTPS.
+3. **Reconstitution de l’échange :** j’ai suivi le flux TCP pour lire la conversation dans l’ordre. On y voit les commandes `[masqué]` envoyées par le client.
+4. **Extraction du mot de passe :** il apparaît directement dans le flux.
+
+</details>
 
 ## Analyse Blue Team
 

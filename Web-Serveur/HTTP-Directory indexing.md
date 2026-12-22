@@ -8,27 +8,42 @@
 
 ## Description du challenge
 
-Ce challenge repose sur la mauvaise configuration d’un serveur HTTP laissant visible l’arborescence de ses répertoires. L’objectif est de trouver un fichier contenant le flag en explorant l’index public des fichiers.
+Ce challenge repose sur la mauvaise configuration d’un serveur HTTP laissant visible l’arborescence de ses répertoires. L’objectif est de retrouver un fichier contenant le flag.
 
-## Méthode d'attaque
+## Principe de la faille
+
+Quand un dossier n’a pas de page d’index et que le serveur autorise le listing, il affiche tous ses fichiers. Un attaquant peut alors parcourir l’arborescence et tomber sur des sauvegardes ou des fichiers oubliés.
+
+## Indice
+
+Une page qui semble vide ne l’est pas toujours dans son code. Et une URL peut se lire dossier par dossier.
+
+## Ce que j'ai appris
+
+Ne pas créer de lien vers un fichier ne suffit pas à le protéger.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Les chemins et les noms de fichiers sont remplacés par `[masqué]`.
 
 1. **Page principale vide :** aucun champ ou contenu utile visible.
-2. **Inspection du code source :**
-   - On découvre un `include("admin/pass.html")`, ce qui laisse penser à un chemin relatif vers une ressource.
-3. **Accès direct à l'URL complète :**
-   - En accédant à `/admin/pass.html`, on tombe sur une fausse piste (page troll).
-4. **Remontée d’un niveau dans l’arborescence :**
-   - En allant simplement sur `/admin/`, on accède à une **vue d’index de répertoire**.
-   - Cette page affiche les fichiers avec leurs noms, tailles et dates.
-5. **Exploration manuelle :**
-   - On y retrouve le `pass.html` et un sous-dossier nommé `backup/`.
-   - En accédant à `/admin/backup/`, on découvre un fichier `admin.txt` contenant le flag.
+2. **Inspection du code source :** j’y ai repéré une référence à un fichier, `[masqué]`, qui laissait penser à un chemin relatif vers une ressource.
+3. **Fausse piste :** en accédant directement à ce fichier, je suis tombé sur une page troll.
+4. **Remontée d’un niveau dans l’arborescence :** au lieu de m’arrêter là, j’ai ouvert le dossier parent. Le serveur a renvoyé une **vue d’index de répertoire**, avec les noms, tailles et dates des fichiers.
+5. **Exploration manuelle :** l’index montrait aussi un sous-dossier `[masqué]`, qui contenait le fichier recherché.
+
+</details>
 
 ## Analyse Blue Team
 
 ### <img src="../Images/icones/detection.svg" height="20" alt=""> Détection
 
-- Surveillance des requêtes HTTP vers des chemins non documentés comme `/admin/` ou `/backup/`.
+- Surveillance des requêtes HTTP vers des chemins non documentés (administration, sauvegardes...).
 - Alertes sur les accès à des ressources sensibles ou peu communes.
 
 ### <img src="../Images/icones/prevention.svg" height="20" alt=""> Prévention

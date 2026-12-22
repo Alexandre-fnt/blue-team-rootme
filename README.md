@@ -26,7 +26,7 @@ Ce projet vise à documenter et analyser différents challenges de la plateforme
 | Challenge | Technique | Parade clé |
 | :--- | :--- | :--- |
 | [HTML - Boutons désactivés](Web-Client/HTML%20-%20Boutons%20d%C3%A9sactiv%C3%A9s.md) | Modification de la page dans le navigateur | Vérification côté serveur |
-| [JavaScript - Authentification](Web-Client/Javascript%20-%20Authentification.md) | Identifiants en clair dans une fonction | Authentification côté serveur |
+| [JavaScript - Authentification](Web-Client/Javascript%20-%20Authentification.md) | Analyse du code JavaScript | Authentification côté serveur |
 | [JavaScript - Authentification 2](Web-Client/Javascript%20-%20Authentification%202.md) | Identifiants stockés dans une liste | Authentification côté serveur |
 | [JavaScript - Obfuscation](Web-Client/Javascript%20-%20Obfuscation.md) | Mot de passe encodé en URL encoding | Aucun secret côté client |
 | [JavaScript - Source](Web-Client/Javascript%20-%20Source.md) | Mot de passe en clair dans le script | Authentification côté serveur |

@@ -4,21 +4,38 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Identifiants en clair dans une fonction | Console du navigateur | Authentification côté serveur |
+| Analyse du code JavaScript | Outils de développement | Authentification côté serveur |
 
 ## Description du challenge
 
 Ce challenge présente une page d'authentification classique avec un formulaire HTML. L'objectif est de retrouver le login et le mot de passe permettant de s'authentifier, mais aucune information n'est directement visible.
-L'analyse du comportement du bouton "login" révèle une fonction JavaScript appelée `Login()` contenant les identifiants en clair.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Inspection du code HTML** via l'outil développeur du navigateur (F12).
-2. Observation que le bouton d'authentification appelle une fonction JavaScript nommée `Login()`.
-3. Ouverture de l’onglet **Console** et exécution de la commande suivante :
-   ```js
-   alert(Login)
-   ```
+La vérification des identifiants est faite par du JavaScript, dans le navigateur. Pour pouvoir comparer, ce code doit contenir la bonne réponse, et tous les visiteurs le reçoivent.
+
+## Indice
+
+Que se passe-t-il exactement quand tu cliques sur le bouton ?
+
+## Ce que j'ai appris
+
+Une authentification ne vaut rien si c’est le navigateur du visiteur qui la vérifie.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Le nom de la fonction et la commande utilisée sont remplacés par `[masqué]`.
+
+1. **Inspection du code HTML :** j’ai ouvert l’outil développeur du navigateur (`F12`) pour regarder comment le formulaire était construit.
+2. **Suivi du bouton :** j’ai remarqué que le bouton d’authentification appelait une fonction JavaScript, `[masqué]`.
+3. **Lecture de la fonction :** dans l’onglet **Console**, j’ai affiché son contenu avec la commande `[masqué]`. Les identifiants y étaient écrits en clair.
+
+</details>
 
 ## Analyse Blue Team
 

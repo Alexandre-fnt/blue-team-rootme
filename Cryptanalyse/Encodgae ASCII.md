@@ -4,26 +4,44 @@
 
 | Difficulté estimée | Technique | Outil | Parade clé |
 | :--- | :--- | :--- | :--- |
-| Facile | Décodage ASCII hexadécimal | dCode | Contrôle de contenu et DLP |
+| Facile | Décodage d’un message | Outil de décodage en ligne | Contrôle de contenu et DLP |
 
 ## Description du challenge
 
-Ce challenge consiste à décoder un message chiffré en ASCII hexadécimal afin d'obtenir le flag.
+Ce challenge consiste à décoder un message encodé en ASCII afin d'obtenir le flag.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Analyse de l’énoncé :** il indique que le message est encodé en ASCII hexadécimal.
-2. **Utilisation d’un outil en ligne :**
+Un encodage est une convention publique qui sert à représenter des données, pas à les protéger. Toute personne qui reconnaît le format peut retrouver le message d’origine, sans clé.
 
-   - Rendez-vous sur le site [https://www.dcode.fr/code-ascii](https://www.dcode.fr/code-ascii).
-   - Collez la chaîne de caractères fournie.
-   - Sélectionnez le décodage *ASCII Hexadecimal → Texte*.
+## Indice
+
+Regarde quels caractères composent le message, et surtout lesquels n’y sont jamais.
+
+## Ce que j'ai appris
+
+Reconnaître un format d’encodage est déjà la moitié du travail.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+Le format exact est remplacé par `[masqué]`.
+
+1. **Analyse de l’énoncé :** il indique comment le message est encodé : `[masqué]`.
+2. **Décodage :** j’ai collé la chaîne dans un outil de décodage en ligne et choisi le format correspondant.
+3. **Résultat :** le texte obtenu contient le flag.
+
+</details>
 
 ## Analyse Blue Team
 
 ### <img src="../Images/icones/detection.svg" height="20" alt=""> Détection
 
-- Surveiller les transferts de fichiers ou de messages contenant des chaînes hexadécimales suspectes.
+- Surveiller les transferts de fichiers ou de messages contenant des chaînes encodées suspectes.
 - Détecter les tentatives d’obfuscation de données via des formats encodés (hex, base64, ASCII...).
 
 ### <img src="../Images/icones/prevention.svg" height="20" alt=""> Prévention

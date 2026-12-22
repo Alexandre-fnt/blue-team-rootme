@@ -4,23 +4,40 @@
 
 | Technique | Outil | Parade clé |
 | :--- | :--- | :--- |
-| Déchiffrement TLS avec une clé privée exposée | Wireshark | Protéger les clés privées, PFS |
+| Analyse d’un flux TLS chiffré | Wireshark | Protéger les clés privées, PFS |
 
 ## Description du challenge
 
-Ce challenge consiste à analyser une capture réseau d’un échange HTTP chiffré via SSL/TLS. L’objectif est de récupérer les informations échangées en clair en déchiffrant le trafic à l’aide d’une clé privée fournie.
+Ce challenge consiste à analyser une capture réseau d’un échange HTTP chiffré via SSL/TLS. L’objectif est de récupérer les informations échangées.
 
-## Méthode d'attaque
+## Principe de la faille
 
-1. **Ouverture de la capture Wireshark** : on observe du trafic SSL/TLS (port 443).
-2. **Trafic chiffré** : les échanges HTTP sont invisibles par défaut.
-3. **Indice dans l’énoncé** : il mène à un site externe où la clé privée utilisée lors de l’échange est fournie.
-4. **Import de la clé dans Wireshark** :
-   - Aller dans *Édition > Préférences > Protocoles > TLS*.
-   - Ajouter une clé privée RSA correspondant au port utilisé (ex: `443,http,/chemin/vers/clé.pem`).
-5. **Lecture du flux déchiffré** :
-   - Les échanges TLS sont maintenant lisibles.
-   - On peut suivre le flux et retrouver les données HTTP échangées, dont les identifiants ou autres éléments utiles pour valider le challenge.
+Le chiffrement TLS dépend du secret de la clé privée du serveur. Si cette clé fuite et que la connexion n’utilise pas la confidentialité persistante (PFS), un trafic capturé peut être déchiffré, même longtemps après.
+
+## Indice
+
+Le chiffrement n’est pas cassé. Que faudrait-il avoir pour lire cet échange normalement ? Relis bien l’énoncé.
+
+## Ce que j'ai appris
+
+Un chiffrement solide ne sert à rien si la clé est accessible.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+L’endroit où se trouve la clé et les données récupérées sont remplacés par `[masqué]`.
+
+1. **Ouverture de la capture dans Wireshark :** on observe du trafic SSL/TLS.
+2. **Constat :** les échanges HTTP sont chiffrés, donc invisibles par défaut.
+3. **Indice dans l’énoncé :** il m’a mené à `[masqué]`, où se trouvait la clé privée utilisée lors de l’échange.
+4. **Import de la clé dans Wireshark :** j’ai ajouté la clé dans les préférences du protocole TLS.
+5. **Lecture du flux déchiffré :** les échanges sont devenus lisibles. En suivant le flux, j’ai retrouvé `[masqué]`, qui permet de valider le challenge.
+
+</details>
 
 ## Analyse Blue Team
 

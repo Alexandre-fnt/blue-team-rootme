@@ -10,18 +10,30 @@
 
 Ce challenge consiste à contourner une restriction basée sur l'User-Agent du navigateur.
 
-## Méthode d'attaque
+## Principe de la faille
 
-L'application refuse l'accès si le User-Agent ne correspond pas à celui d'un administrateur. En modifiant ce dernier, nous obtenons une réponse contenant un mot de passe.
+Le User-Agent est une simple information envoyée par le navigateur pour se présenter. Si l’application s’en sert pour décider qui a accès à une page, il suffit de se présenter autrement.
 
-### Pseudo-code de l'attaque
+## Indice
 
-```plaintext
-1. Effectuer une requête HTTP vers l’URL cible.
-2. Spécifier un User-Agent particulier (ex. "admin").
-3. Récupérer et analyser la réponse du serveur.
-4. Identifier toute information sensible retournée.
-```
+Ton navigateur se présente à chaque visite. Est-il obligé de dire la vérité ?
+
+## Ce que j'ai appris
+
+Le User-Agent décrit un navigateur, il n’authentifie personne.
+
+## Ma démarche
+
+<details>
+<summary><b>⚠ Spoiler : voir ma démarche</b></summary>
+
+<br>
+
+La valeur utilisée est remplacée par `[masqué]`.
+
+1. **Observation :** l’application refuse l’accès si le User-Agent ne correspond pas à celui qu’elle attend.
+2. **Modification de la requête :** j’ai envoyé une requête HTTP vers l’URL cible avec le User-Agent `[masqué]`.
+3. **Analyse de la réponse :** le serveur m’a accepté et a renvoyé une page contenant un mot de passe.
 
 <p align="center">
   <img src="../Images/http-user-agent-flou.png" alt="Réponse du serveur, mot de passe flouté" width="70%">
@@ -30,6 +42,8 @@ L'application refuse l'accès si le User-Agent ne correspond pas à celui d'un a
 <p align="center">
   <sub>Le mot de passe a été flouté pour éviter la divulgation de la réponse.</sub>
 </p>
+
+</details>
 
 ## Analyse Blue Team
 
@@ -48,7 +62,7 @@ L'application refuse l'accès si le User-Agent ne correspond pas à celui d'un a
 ### <img src="../Images/icones/reaction.svg" height="20" alt=""> Réaction
 
 - Bloquer les User-Agents suspects et alerter la sécurité.
-- Ajouter des mécanismes de vérification multi-facteurs pour l’accès admin.
+- Ajouter des mécanismes de vérification multi-facteurs pour les accès sensibles.
 
 ---
 
